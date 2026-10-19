@@ -1,5 +1,5 @@
-- [用户文档首页](https://github.com/runoobjerry/Rename_Studio/wiki/Home)
+- [首页](https://github.com/runoobjerry/Rename_Studio/wiki/Home)
 - [使用帮助](https://github.com/runoobjerry/Rename_Studio/wiki/Usage-Guide)
-- [具体配置说明](https://github.com/runoobjerry/Rename_Studio/wiki/Configuration)
+- [配置说明](https://github.com/runoobjerry/Rename_Studio/wiki/Configuration)
 - [常见问题](https://github.com/runoobjerry/Rename_Studio/wiki/FAQ)
 - [隐私政策](https://github.com/runoobjerry/Rename_Studio/wiki/Privacy-Policy)
