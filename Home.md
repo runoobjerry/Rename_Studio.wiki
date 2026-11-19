@@ -1,12 +1,15 @@
 # Rename Studio 用户文档
 
-Rename Studio 是本地运行的规则型批量重命名工具，支持 Local Files、OneDrive 个人账号和 Google Drive“我的云端硬盘”。正式支持 Windows 和 macOS。
+Rename Studio 可在本机批量重命名文件和文件夹，支持本地目录、OneDrive 个人版和 Google Drive 的「我的云端硬盘」。正式支持 Windows 和 macOS。
 
-| 文档 | 内容 |
+首次使用请按[快速开始](https://github.com/runoobjerry/Rename_Studio/blob/v1.0.0-alpha4/README.md#快速开始)安装 Python 3.12 或更新版本，从[发布页](https://github.com/runoobjerry/Rename_Studio/releases)下载对应系统的 ZIP。先选少量测试副本预览规则，再处理重要文件。
+
+| 想完成的操作 | 指南 |
 | --- | --- |
-| [使用帮助](https://github.com/runoobjerry/Rename_Studio/wiki/Usage-Guide) | 选择文件、组合规则、预览与执行、分批处理、目录记忆、更新与重置 |
-| [配置说明](https://github.com/runoobjerry/Rename_Studio/wiki/Configuration) | 本地连接、启动参数、环境变量、云服务授权 |
-| [常见问题](https://github.com/runoobjerry/Rename_Studio/wiki/FAQ) | 安装启动失败、端口与权限、OAuth、预览失效、未知执行结果 |
-| [隐私政策](https://github.com/runoobjerry/Rename_Studio/wiki/Privacy-Policy) | 处理的数据、本地存储、第三方请求、日志、数据清理与风险说明 |
+| 选文件、批量预览、单独改名、更新或重置 | [使用帮助](https://github.com/runoobjerry/Rename_Studio/wiki/Usage-Guide) |
+| 更换本地目录、连接 OneDrive 或 Google Drive | [配置说明](https://github.com/runoobjerry/Rename_Studio/wiki/Configuration) |
+| 从云盘网页直接打开当前目录 | [浏览器扩展安装与使用](https://github.com/runoobjerry/Rename_Studio/releases/tag/browser-v0.3.0) |
+| 解决启动、登录、目录刷新或重命名问题 | [常见问题](https://github.com/runoobjerry/Rename_Studio/wiki/FAQ) |
+| 了解凭据、浏览记录和日志如何保存或清理 | [隐私政策](https://github.com/runoobjerry/Rename_Studio/wiki/Privacy-Policy) |
 
-首次使用先阅读[项目 README](https://github.com/runoobjerry/Rename_Studio#readme)中的兼容性和快速开始，再在测试副本上验证规则。
+使用步骤以 [v1.0.0-alpha4](https://github.com/runoobjerry/Rename_Studio/releases/tag/v1.0.0-alpha4) 为基准。[使用帮助](https://github.com/runoobjerry/Rename_Studio/wiki/Usage-Guide#当前源码中的新增功能)单独标注当前源码中的新增功能。

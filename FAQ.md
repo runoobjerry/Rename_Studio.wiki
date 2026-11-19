@@ -1,61 +1,73 @@
 # 常见问题
 
-## 下载源码后为什么无法启动？
+[用户文档首页](https://github.com/runoobjerry/Rename_Studio/wiki/Home) · [使用帮助](https://github.com/runoobjerry/Rename_Studio/wiki/Usage-Guide) · [配置说明](https://github.com/runoobjerry/Rename_Studio/wiki/Configuration)
 
-启动脚本不会下载或构建前端。普通用户应下载对应系统的完整发布 ZIP，而不是 GitHub 自动生成的源码 ZIP。源码用户先按 README 的开发说明安装依赖并执行前端构建，生成完整 `frontend/dist`。
+## 下载后无法启动
 
-## 找不到 Python 或首次安装失败怎么办？
+从[发布页](https://github.com/runoobjerry/Rename_Studio/releases)下载文件名带 `windows.zip` 或 `macos.zip` 的附件，并完整解压到可写目录。GitHub 自动附带的 Source code ZIP 缺少运行所需的前端页面。
 
-最低要求 Python 3.12，建议使用 3.12；发布包不包含 Python 或运行环境。首次安装依赖需要网络和可写项目目录。可通过 `-PythonPath`（Windows）或 `--python`（macOS）指定解释器；错误详情见 `.runtime/logs`。修复网络或 pip 配置后重试，不要删除用户状态。
+发布包需要已安装的 Python 3.12 或更新版本。首次启动需要联网安装依赖。若启动器找不到 Python，可指定解释器路径。安装失败时先查看发布包中的 `.runtime/logs`。见[启动选项](https://github.com/runoobjerry/Rename_Studio/wiki/Configuration#启动选项)。
 
-## Windows 提示禁止运行脚本怎么办？
+## Windows 禁止运行脚本
 
-确认发布包可信后，可仅对本次 PowerShell 进程使用：
+确认 ZIP 来自项目发布页后，在发布包目录的 PowerShell 中运行以下命令。这个选项只影响这次启动使用的 PowerShell 进程。
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Start.ps1
 ```
 
-启动脚本不修改系统执行策略，也不请求管理员权限。
+## 端口 8000 被占用
 
-## 端口 8000 被占用怎么办？
+如果已经运行同一个 Rename Studio，可直接在浏览器中打开 `http://localhost:8000`。如果是另一个服务占用端口，请先正常退出该服务，再启动 Rename Studio。只关闭浏览器标签页会保留正在运行的服务。
 
-若是同一项目已启动，可直接打开 `http://localhost:8000`。若是开发后端或其他项目副本，先正常退出对应服务；启动脚本不会自动换端口或终止占用程序。关闭浏览器不会停止后端。
+## 移动目录或更换 Python 后无法启动
 
-## 无法打开目录选择器怎么办？
+退出应用，保留 `backend/settings.json` 和自建的 `.env`。把 `.runtime/venv` 移到发布包目录之外，再启动应用重建运行环境。Windows、macOS 和不同 CPU 架构需要各自创建运行环境。
 
-选择器使用后端所在电脑的桌面会话；当前正式支持 Windows 和 macOS。在连接设置中手动输入已有目录的绝对路径，并确认后端进程具有访问权限。目录已删除或权限变化时，修复配置后重试。
+## 无法打开本地目录选择器
 
-## 更换 Python 或移动项目后环境失效怎么办？
+系统文件夹选择器需要在运行 Rename Studio 的电脑上打开桌面窗口。也可在文件来源设置中手动填写绝对路径。检查文件夹是否仍存在，以及运行应用的系统账号是否有权限访问。
 
-退出应用，将 `.runtime/venv` 移走，再启动重新创建。保留 `backend/settings.json`、用户 `.env` 与备份。不要跨 Windows/macOS 或 CPU 架构复制虚拟环境。
+## 登录窗口打不开或一直等待授权
 
-## 登录窗口没有打开或授权失败怎么办？
+1. 允许浏览器为 `http://localhost:8000` 打开弹窗。
+2. 在设置里检查客户端信息是否已保存。OneDrive 需要支持个人 Microsoft 账号的 App ID，并登记回调地址。Google Drive 需要 Desktop app 的 Client ID 和 Client Secret，处于 Testing 状态时还应添加测试用户。见 [OneDrive 配置](https://github.com/runoobjerry/Rename_Studio/wiki/Configuration#连接-onedrive-个人账号)或 [Google Drive 配置](https://github.com/runoobjerry/Rename_Studio/wiki/Configuration#连接-google-drive)。
+3. 保持主应用运行，在弹窗中完成登录。窗口关闭后，可在设置中查看授权状态。新版若仍显示「等待授权…」，可按「停止授权」后重新发起。
 
-允许应用站点弹窗，保存完整配置后再点击“登录账号”。核对应用注册、账号类型和回调 `http://localhost:8000/auth/storage/callback`；授权期间保持应用运行。OneDrive 使用个人账号；Google Drive 需要 Desktop app 的 Client ID 与 Client Secret，测试状态还需配置测试用户。详见[具体配置](https://github.com/runoobjerry/Rename_Studio/wiki/Configuration)。
+如果提示同一账号已授权给另一文件来源，请选用提示中的已有来源。如果应用无法读取授权状态，先检查网络并再次查看状态。
 
-## Google 密钥框为什么能看到输入，保存后却是空白？
+## Google Client Secret 保存后变成空白
 
-输入框以明文显示本次输入，但服务端不会回传已保存密钥。重新编辑时留空表示保留原密钥，不表示密钥未保存；更改客户端 ID 或密钥后需重新登录。草稿关闭后清空当前密钥输入。
+重新打开编辑窗口时，应用会隐藏已保存的密钥。若界面显示已保存，留空即可沿用原值。更换 Client ID 或密钥并保存后，需要重新登录。
 
-## Google Drive 为什么过几天需要重新登录？
+## Google Drive 隔几天就需要重新登录
 
-Google 外部 OAuth 项目处于 Testing 状态且请求本应用使用的权限时，刷新令牌七天后过期；撤销授权或账号策略也可能令凭据失效。重新登录，并核对 Google 项目配置。依据见 [Google 令牌有效期说明](https://developers.google.com/identity/protocols/oauth2#expiration)。
+如果 Google 项目设为 External 并处于 Testing，Rename Studio 使用的 Drive 权限对应的刷新令牌会在 7 天后过期。撤销授权或账号策略变化也可能使凭据失效。请重新登录，并查看 Google 项目的授权设置。见 [Google 刷新令牌说明](https://developers.google.com/identity/protocols/oauth2#expiration)。
 
-## 为什么有些 Google 文件不能选择，或找不到共享云端硬盘？
+## 云盘找不到文件夹或没有显示最新文件
 
-仅支持“我的云端硬盘”及普通子文件夹；不提供共享云端硬盘或“与我共享”的独立入口。快捷方式只展示，不进入或重命名，已知没有重命名权限的项目不可选择；只读文件夹仍可进入。导航使用文件夹 ID，不支持路径字符串定位。
+应用浏览的是已授权账号的目录。先核对文件来源和账号，再点击文件列表的刷新按钮。目录仍打不开时，从路径栏回到根目录，再进入目标文件夹。
 
-## 为什么预览过期、修改配置后无法执行，或刷新后任务消失？
+Google Drive 支持「我的云端硬盘」及其中的普通子文件夹。「与我共享」和共享云端硬盘没有独立入口。快捷方式只供查看。具有读取权限的普通子文件夹可进入浏览，已知无法重命名的项目无法选择。
 
-预览默认有效期为 10 分钟，绑定连接版本与当前文件状态，执行后不能重复使用。后端重启后预览失效；页面刷新仅恢复有效浏览位置，不恢复规则任务和旧预览。重新生成预览后再执行。
+## 预览失效或刷新后找不到原来的结果
 
-## 超时、部分失败或“结果未知”后可以直接重试吗？
+预览默认保存 10 分钟。选择、规则、排序、目录、文件来源或授权变化后，请重新预览。应用重启会使已有预览失效，刷新页面只恢复可用的浏览位置。预览和执行结果没有持久化历史。
 
-先查询进度并核对真实文件及当前名称。请求失败不等于写入没有发生；不要盲目重放整批或回滚未知项。保留结果与日志，并在状态明确后决定后续操作。提交问题时不要包含令牌、客户端密钥或完整状态文件。
+从 `v1.0.0-alpha4` 起，每次预览直接使用当前选择。旧版每批 1000 项上限和固定任务成员已移除，可以按需要调整选择后重新预览。
 
-## 能撤销重命名或用重置恢复文件名吗？
+## 修改失败或结果待核对时怎么办
 
-目前没有历史撤销/重做功能。“恢复默认设置”清理应用连接、凭据、偏好和工作台状态，不会恢复文件名，也不会删除真实文件。操作重要数据前自行备份。
+1. 界面仍显示执行进度时，等待当前操作结束。
+2. 刷新对应文件来源的目录，或在本地文件管理器、相应云盘网页中核对项目的实际名称。应用可能已修改一部分文件，超时也可能发生在写入之后。
+3. 确认哪些项目仍需处理后，再选择这些项目生成新预览。复核前请勿重新提交整批操作。
 
-返回[用户文档首页](https://github.com/runoobjerry/Rename_Studio/wiki/Home) · [使用帮助](https://github.com/runoobjerry/Rename_Studio/wiki/Usage-Guide) · [具体配置](https://github.com/runoobjerry/Rename_Studio/wiki/Configuration) · [隐私政策](https://github.com/runoobjerry/Rename_Studio/wiki/Privacy-Policy)
+报告问题时可提供应用版本、错误提示和脱敏日志。请保留密钥、令牌和完整设置文件在本机。
+
+## 可以撤销重命名吗
+
+当前没有历史撤销功能，部分失败时已完成的改名会保留。「重置应用」只恢复应用设置，并清理额外文件来源、本地授权和当前规则。需要还原时，请根据实际文件名手动恢复，或使用自己的备份。
+
+## 浏览器扩展找不到 Rename Studio
+
+在同一个桌面 Chrome 或 Edge 浏览器配置文件的普通窗口中，先打开 `http://localhost:8000`，只保留一个可用的应用标签页。用已在应用中授权的云盘账号打开支持的目录。更新扩展后，按安装指南刷新应用页和云盘页。见[扩展下载与安装说明](https://github.com/runoobjerry/Rename_Studio/releases/tag/browser-v0.3.0)。

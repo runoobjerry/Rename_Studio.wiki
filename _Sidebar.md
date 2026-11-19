@@ -3,3 +3,4 @@
 - [配置说明](https://github.com/runoobjerry/Rename_Studio/wiki/Configuration)
 - [常见问题](https://github.com/runoobjerry/Rename_Studio/wiki/FAQ)
 - [隐私政策](https://github.com/runoobjerry/Rename_Studio/wiki/Privacy-Policy)
+- [浏览器扩展](https://github.com/runoobjerry/Rename_Studio/releases/tag/browser-v0.3.0)
